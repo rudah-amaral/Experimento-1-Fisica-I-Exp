@@ -1,0 +1,3 @@
+f(x) = vt*x + s0
+fit f(x) "dados.dat" using 1:2:3 yerrors via vt,s0
+plot f(x), "dados.dat" using 1:2:3 with errorbars
