@@ -1,0 +1,340 @@
+\documentclass{article}
+\usepackage[left=2cm, top = 3cm,noheadfoot]{geometry}
+\usepackage[brazil]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{natbib}
+\usepackage{amsmath, amsfonts, amssymb, mathptmx}
+\usepackage{hyperref}
+\usepackage{icomma}
+\usepackage{indentfirst}
+\usepackage{pgf}
+\usepackage{rotating, makecell}
+\usepackage{tabularray}
+\usepackage[nottoc]{tocbibind}
+\usepackage{csquotes}
+\usepackage{lmodern}
+\usepackage{siunitx}
+\usepackage{float}
+
+\bibliographystyle{unsrt}
+
+\sisetup{
+  separate-uncertainty = true,
+  output-decimal-marker = {,},
+}
+
+\UseTblrLibrary{siunitx}
+
+% \addbibresource{meu.bib}
+
+\title{
+    Universidade do Rio de Janeiro\\
+    Bacharelado em Engenharia de Computação\\
+    Física I - Experimental\\
+    Experimento 1
+}
+\author{
+    Bruno Sérgio Martins Grosso -- 202510334411\\
+    Matheus de Moraes Tuppan -- 202510067211\\
+    Miguel Corrêa Perdomo Costa -- 202510069411\\
+    Rudah Coutinho Amaral -- 202510069611\\
+    Vinícius Melo Dias -- 202510068111
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Objetivos dos Experimentos}
+
+O experimento visa investigar o movimento de um corpo (grão de feijão) em queda
+vertical através de um fluido viscoso (água) sob a ação da gravidade e da força
+de arrasto do fluido, compreendendo os conceitos físicos que levam um objeto a
+atingir uma velocidade de queda constante quando as forças de arrasto se
+equiparam à força gravitacional.
+
+Tendo conhecimento de que a velocidade do corpo entra em um regime linear após
+as forças de arrasto e de peso se anulam, seremos capazes de calcular essa
+velocidade terminal utilizando o Método dos Mínimos Quadrados
+\cite{bjorck1990least}, e assim conseguir aproximar o valor do coeficiente de
+arrasto $\alpha$.
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\section{Introdução e Desenvolvimento Teórico}
+
+Esse experimento tem como objetivo encontrar o coeficiente de arrasto $\alpha$
+através da massa média dos feijões $m$, as massas de teste, a aceleração da
+gravidade $g$ e a aproximação da velocidade final $v_F$. Essas grandezas são
+relacionadas através de Eq. \eqref{eq:coeficiente de arrasto}:
+
+\begin{equation}
+  \label{eq:coeficiente de arrasto}
+  \alpha = \frac{mg}{v_F}
+\end{equation}
+
+O valor da aceleração da gravidade ($g$) foi presumido como uma constante, de
+valor previamente estabelecido igual a $9,81 m/s^2$. Esse valor pode ser provado
+através da $2^a$ lei de Newton, apresentada na Eq. \eqref{eq:segunda lei de
+newton}, em conjunção com a Lei de Gravitação, apresentada na Eq.
+\eqref{eq:gravitacao universal}: 
+
+\begin{equation}
+  \label{eq:segunda lei de newton}
+  F = ma
+\end{equation}
+
+Onde $F$ é a força resultante do sistema, $m$ é a massa do corpo e $a$ é a
+aceleração gerada no corpo pela força.
+
+\begin{equation}
+  \label{eq:gravitacao universal}
+  F = G \frac{M.m}{r^2}
+\end{equation}
+
+Onde $F$ é a força gravitacional entre dois corpos distintos, $G$ é a
+constante universal da gravitação, e $r$ é a distância entre esses corpos.
+
+Ao substituir $F$ (força gravitacional) pela fórmula da força resultante da
+Segunda Lei de Newton, assumimos o sistema Terra - Objeto em queda livre, e
+remover o termo $m$ presente em ambos lados obtemos a Eq. \eqref{eq:relacao de
+newton}:
+
+\begin{equation}
+  \label{eq:relacao de newton}
+  g = G \frac{M}{r^2}
+\end{equation}
+
+Aqui, $G$ tem valor fixo igual a $6,67 \cdot 10^{-11} m^3 kg^{-1} s^{-2}$
+\cite{halliday2013halliday}, $M$ é a massa da Terra, que é igual a
+$5,98 \cdot 10^{24}$kg \cite{halliday2013halliday}, e $r$ é a distância entre o
+centro da terra até o objeto, que nesse caso pode ser
+aproximada para o raio da terra, de valor igual a $6,37 \cdot 10^6$m
+\cite{halliday2013halliday}. Substituindo esses valores na Eq. \eqref{eq:relacao
+de newton} obtemos:
+
+$$
+g = 6,67 \cdot 10^{-11} \frac{5,98 \cdot 10^{24}}{(6,37 \cdot 10^6)^2} \approxeq
+9,81 \, m/s^2
+$$
+
+A velocidade de corpos em queda livre é normalmente aproximada com base nas
+equações do Movimento Uniformemente Acelerado \cite{drake1970uniform}, um
+conjunto de fórmulas físicas que, na maioria dos casos, discernem a força peso
+como a única atuante em um sistema. Sob essas condições, a aceleração da
+gravidade é tida como a única a qual o corpo está submetido. No entanto, ao
+incorporarmos no sistema a atuação das forças dissipativas de atrito do ar ou
+outro fluido, isso é, as forças de arrasto, os resultados podem destoar
+fortemente: essas forças são proporcionais a velocidade do corpo conforme
+ele se move e podem alterar seu regime de movimento, resultando em uma
+aceleração que deixa de ser constante durante o fenômeno. 
+
+Conforme o objeto cai seu peso não sofre nenhuma alteração significativa, e à
+medida que ele ganha velocidade, a taxa de arrasto aumenta e se opõe
+gradativamente à força peso. Como resultado a aceleração do corpo no sentido
+para baixo é reduzida continuamente até o instante em que as forças se equiparam
+e ela se torna nula. Esse regime de equilíbrio caracteriza o movimento uniforme
+que ocorre após o balanceamento de forças, e a velocidade que é preservada pelo
+corpo é chamada de velocidade terminal/final, $v_F$, que pode ser calculada
+através de um ajuste linear com o Método dos Mínimos Quadrados
+\cite{bjorck1990least}.
+
+\clearpage
+\section{Materiais Utilizados e Roteiro Experimental}
+
+Os seguintes itens foram utilizados para a realização do experimento:
+
+\begin{itemize}
+  \item 5 grãos de feijão como corpos de prova.
+  \item 1 Béquer de 500ml preenchido com água.
+  \begin{figure}[H]
+    \caption{Béquer de 500ml.}
+    \begin{center}
+    \includegraphics[width=.2\textwidth]{imagens/béquer.jpeg}
+    \end{center}
+  \end{figure}
+  \item 1 Balança de precisão para aferição da massa dos grãos.
+  \begin{figure}[H]
+    \caption{Balança de precisão.}
+    \begin{center}
+    \includegraphics[width=.2\textwidth]{imagens/balanca.jpg}
+    \end{center}
+  \end{figure}
+  \item 1 Régua milimetrada de 30 cm (para calibração da escala de deslocamento).
+  \begin{figure}[H]
+    \caption{Régua de 30 cm.}
+    \begin{center}
+    \includegraphics[width=.2\textwidth]{imagens/régua.jpg}
+    \end{center}
+  \end{figure}
+  \item 1 Smartphone com câmera.
+  \item 1 Tripé para estabilização do smartphone.
+  \begin{figure}[H]
+    \caption{Tripe para smartphone.}
+    \begin{center}
+    \includegraphics[width=.2\textwidth]{imagens/tripé.png}
+    \end{center}
+  \end{figure}
+\end{itemize}
+
+Para obtenção e análise dos dados provenientes da filmagem do experimento foram
+utilizados os seguintes \emph{softwares}:
+
+\begin{itemize}
+  \item Tracker, para análise de vídeo e extração de dados.
+  \item SciDAVis para ajuste e linearização dos dados.
+  \item Gnuplot para ajuste e linearização dos dados.
+  \item Python3 para plotagem dos dados.
+\end{itemize}
+
+O experimento foi dividido em duas etapas: coleta de dados (medição e gravação)
+e análise de dados (processamento e cálculo):
+
+Para a primeira fase, seria aferida individualmente a massa de cada um dos grãos
+de feijão na balança de precisão e calculadas a massa média e o desvio padrão.
+Com o béquer preenchido com água e a régua fixada em sua parte externa como
+referência de escala para a filmagem, o smartphone posicionado no tripé, teria o
+enquadramento ajustado para capturar a trajetória completa do grão de feijão
+dentro da água, bem como a régua de calibração. Por fim, cada grão de feijão
+seria solto individualmente na superfície da água, e sua trajetória de
+sedimentação gravada em vídeo, desde o contato inicial com a superfície até
+atingir o fundo do béquer;
+
+Para a segunda fase, de análise dos dados, os vídeos obtidos seriam importados
+para o software Tracker. Utilizando suas funções de análise de videos, os dados
+de posição vertical em função do tempo para cada trajetória seriam extraídos e
+ajustados com uma reta de regressão  no SciDAVis e no
+Gnuplot, permitindo a determinação da velocidade terminal $v_T$ do período em
+que a velocidade dos grãos de feijão entraram em regime linear. Finalmente, o
+coeficiente de arrasto $\alpha$ seria calculado levando em conta a velocidade
+$v_t$, a massa do grão $m$ e a aceleração da gravidade $g$.
+
+\section{Apresentação e Análise dos Dados Experimentais}
+
+Após a medição de massa das massas de teste, aferimos que a massa média $m$ tem
+valor de $(0.26 \pm 0.01)$g, cuja imprecisão foi obtida diretamente da balança
+de precisão utilizada. Com a gravação da trajetória da massa de teste
+utilizando o software Tracker conseguimos montar a Tabela \ref{tab:Dados
+feijao}, contendo a posição do grão do feijão a cada instante, com sua
+imprecisão estimada.
+
+\begin{table}[H]
+\centering
+\caption{Dados experimentais de trajetória do grão de feijão conforme afunda no
+béquer preenchido com água.}
+\bigskip
+\small
+\label{tab:Dados feijao}
+\begin{tblr}{
+  hlines,
+  colspec = {
+    Q[si={table-format=1.4},c]
+    Q[si={table-format=1.3},c]
+  },
+  row{1} = {guard},
+  hline{2} = {2}{-}{solid},
+}
+$t (s)$    & $s (m) \pm 0,05$ \\
+0,0333     & -0,032 \\
+0,0666     & -0,079 \\
+0,0999     & -0,134 \\
+0,1332     & -0,178 \\
+0,1665     & -0,211 \\
+0,1998     & -0,247 \\
+0,2331     & -0,280 \\
+0,2664     & -0,313 \\
+0,2997     & -0,350 \\
+0,3330     & -0,385 \\
+0,3663     & -0,426 \\
+0,3996     & -0,457 \\
+0,4329     & -0,496 \\
+0,4662     & -0,538 \\
+0,4995     & -0,577 \\
+0,5328     & -0,621 \\
+0,5661     & -0,664 \\
+0,5994     & -0,705 \\
+0,6327     & -0,752 \\
+0,6660     & -0,785 \\
+\end{tblr}
+\end{table}
+
+A Precisão de uma medida pode ser obtida pela fórmula da Eq.
+\eqref{eq:precisao}:
+
+\begin{equation}
+  \label{eq:precisao}
+  \text{Precisão} = \left(1 - \left|\frac{\delta\overline{x}}{\overline{x}}\right|\right) \cdot 100
+\end{equation}
+
+em que $\delta \overline{x}$ é o desvio da média da medida e $\overline{x}$ é a
+média da medida. Aplicando essa fórmula para as medidas da massa do feijão
+obtemos uma precisão de $96,15\%$.
+
+Com esses dados foi possível plotar um gráfico de espalhamento das posições
+desse grão em diversos instantes após ser soltado no Béquer com água, disposto
+na Figura \ref{fig:feijao-regressao}. Nele fica evidente que a velocidade do
+grão entra em regime linear por volta do instante $t = 0,13 \, s$.
+
+Com isso, ao ignorar as posições anteriores a esse instante, também foi possível
+realizar um ajuste linear. As métricas $R^2$ e $\chi^2$ se mostram boas, sendo
+equivalentes respectivamente a $0,974$ e $0,82$; a primeira bem próxima de $1$ e
+a segunda no intervalo $[0,1]$.
+
+\begin{figure}[H]
+  \caption{Regressão Linear da posição do feijão em função do tempo.}
+  \label{fig:feijao-regressao}
+  \begin{center}
+  \includegraphics{imagens/regressao.pdf}
+  \end{center}
+\end{figure}
+
+A velocidade terminal $v_T$ se revelou sendo igual a $(-1,14 \pm 0,01)$, com
+precisão calculada pela Eq. \eqref{eq:precisao} de $99,12\%$. É de se
+esperar que a velocidade seja negativa, já que no Tracker configuramos o
+referencial positivo para cima e a origem o mais próxima possível da posição do
+grão quando solto.
+
+\clearpage
+
+Com essas informações foi possível calcular o coeficiente de arrasto $\alpha$
+que, de acordo com as equações \eqref{eq:alpha} e \eqref{eq:incerteza-alpha} é
+$(2,2 \pm 0,1)$ kg/s, com uma precisão, obtida pela Eq. \eqref{eq:precisao},
+de aproximadamente $96\%$. Nota-se que o resultado foi expresso com dois
+algarismos significativos porque foi a menor quantidade de algarismos
+significativos observados na trajetória das massas de teste.
+
+\begin{equation}
+  \label{eq:alpha}
+  \alpha  = \frac{mg}{v_T} = \frac{0,26 (-9,81)}{-1,14} \, kg/s \approx 2,2 \,
+  kg/s
+\end{equation}
+
+\begin{equation} \label{eq:incerteza-alpha}
+  \delta\alpha = \sqrt{\frac{\partial{\alpha}}{\partial m}\bigg\rvert_{(m,
+    v_T)}^2 \cdot \delta m^2 + \frac{\partial{\alpha}}{\partial
+    v_T}\bigg\rvert_{(m, v_T)}^2 \cdot \delta v_T^2} \approx 0,1 kg/s
+\end{equation}
+
+\section{Resultados e Conclusões}
+
+No desenvolvimento desse experimento fomos capazes de inferir a constante de
+arrasto $\alpha$ envolvida no movimento de queda de um grão de feijão em um
+recipiente com água, com precisão de $96\%$.
+
+Para tal foram utilizadas as ferramentas de regressão linear, ajustando uma reta
+a nossas observações experimentais, e em seguida calculamos duas métricas que
+protagonizam a utilização desse método: $R^2$ e $\chi^2$.
+
+Nosso valor para $R^2$ resultou em $0,974$, e por ser bem próximo de $1$, indica
+um ajuste bem sucedido. O mesmo é revelado pelo valor de $\chi^2 = 0,82$, que
+estando entre o intervalo de $[0, 1]$, também implica em um bom ajuste.
+
+Portanto, Com todos esses fatores em mente, é possível afirmar que o objetivo do
+experimento foi bem realizado.
+
+\bibliography{meu}
+
+\end{document}
